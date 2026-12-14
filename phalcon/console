@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+if (($argv[1] ?? null) === 'site:build') {
+    $argv[1] = 'build';
+}
+
+require __DIR__ . '/abi';

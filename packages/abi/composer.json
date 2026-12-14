@@ -1,0 +1,34 @@
+{
+    "name": "m3/abi",
+    "description": "Assemble. Bundle. Integrate. Static builds and live reload with Volt and Blade support.",
+    "type": "library",
+    "require": {
+        "php": ">=8.4 <9.0",
+        "ext-dom": "*",
+        "matthiasmullie/minify": "^1.3"
+    },
+    "suggest": {
+        "phalcon/phalcon": "Required by the Volt adapter (^6.0).",
+        "laravel/framework": "Required by the Blade adapter (^13.0)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Abi\\Volt\\": "src/Volt/"
+        },
+        "files": [
+            "src/config.php",
+            "src/static.php",
+            "src/site.php",
+            "src/build.php",
+            "src/watcher.php",
+            "src/server.php",
+            "src/web.php",
+            "src/Blade/adapter.php",
+            "src/Volt/render.php",
+            "src/Volt/build.php",
+            "src/Volt/web.php",
+            "src/cli.php"
+        ]
+    },
+    "bin": ["bin/abi"]
+}

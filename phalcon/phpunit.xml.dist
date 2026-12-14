@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit cacheDirectory="storage/phpunit">
+    <testsuites>
+        <testsuite name="Abi Phalcon demo">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,26 @@
+{
+    "name": "m3/abi-laravel-demo",
+    "description": "Local two-page demo for Abi with Laravel Blade.",
+    "type": "project",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../packages/abi",
+            "options": {
+                "versions": {"m3/abi": "dev-main"},
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "php": ">=8.4 <9.0",
+        "laravel/framework": "^13.0",
+        "m3/abi": "dev-main"
+    },
+    "config": {
+        "platform": {"php": "8.4.0"}
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12"
+    }
+}
