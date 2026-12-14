@@ -2,8 +2,11 @@
 
 declare(strict_types=1);
 
-if (($argv[1] ?? null) === 'site:build') {
-    $argv[1] = 'build';
+$command = $argv[1] ?? '';
+if ($command === 'abi') {
+    array_splice($argv, 1, 1);
+} elseif (str_starts_with($command, 'abi:')) {
+    $argv[1] = substr($command, strlen('abi:'));
 }
 
 require __DIR__ . '/abi';

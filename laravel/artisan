@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Symfony\Component\Console\Input\ArgvInput;
+
+require __DIR__ . '/vendor/autoload.php';
+
+Abi\ensureDirectory(__DIR__ . '/bootstrap/cache');
+$app = require __DIR__ . '/bootstrap/app.php';
+
+if (($argv[1] ?? null) === 'abi' && in_array($argv[2] ?? null, ['build', 'dev'], true)) {
+    array_splice($argv, 1, 2, 'abi:' . $argv[2]);
+}
+
+exit($app->handleCommand(new ArgvInput($argv)));

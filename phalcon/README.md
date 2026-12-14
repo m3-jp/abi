@@ -19,6 +19,8 @@ The default configuration points to an external server at `http://cms-p.test/` i
 
 ## Build and preview
 
+The Phalcon console accepts `php console abi:build`, `php console abi:dev`, and `php console abi:list`. The space-separated form also works, for example `php console abi dev`.
+
 The build writes HTML, minified CSS and JavaScript, and the demo image to `dist/`. Publish that directory on a static host configured to serve `index.html` as the directory index.
 
 In `abi.config.php`, set the selected server's `mode` to `dev` to render templates on request, or `preview` to serve the last static build. Edit the Volt templates in `views/` to try live reload in dev mode. Choose `polling` for requests on the same origin or `sse` for a persistent connection. See the [Japanese README](README.ja.md) for more configuration details.

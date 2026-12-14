@@ -16,16 +16,16 @@ AbiはPHPテンプレートを静的HTMLに変換し、CSSとJavaScriptを集約
 
 ## はじめ方
 
-PHP 8.4以上とComposerが必要です。このリポジトリのルートからLaravel版を実行します。
+PHP 8.4以上とComposerが必要です。このリポジトリのルートから、対象のプロジェクトディレクトリ（`laravel/` または `phalcon/`）に移動して実行します。
 
 ```sh
-cd laravel
+cd "<プロジェクトディレクトリ>"
 composer install
 vendor/bin/abi build
 vendor/bin/phpunit
 vendor/bin/abi dev
 ```
 
-[トップ](http://127.0.0.1:8106/)と[About](http://127.0.0.1:8106/about/)を確認できます。静的ビルドの成果物は `dist/` に出力されます。
+Laravel版は[トップ](http://127.0.0.1:8106/)と[About](http://127.0.0.1:8106/about/)を確認できます。静的ビルドの成果物は `dist/` に出力されます。
 
-Volt版は `phalcon/` に移動して同じコマンドを実行します。サーバーの設定は[Phalcon版のREADME](phalcon/README.ja.md)を参照してください。両サンプルはComposerの `path` リポジトリでローカルのAbiを読み込みます。
+Volt版のサーバー設定は[Phalcon版のREADME](phalcon/README.ja.md)を参照してください。両サンプルはComposerの `path` リポジトリでローカルのAbiを読み込みます。

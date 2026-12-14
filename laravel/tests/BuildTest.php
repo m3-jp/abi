@@ -3,22 +3,34 @@
 declare(strict_types=1);
 
 use Dom\HTMLDocument;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class BuildTest extends TestCase
 {
-    public function testBuildExportsBothPagesAndTheirAssets(): void
+    public static function buildCommands(): array
+    {
+        return [
+            'Abi CLI' => ['vendor/bin/abi', 'build'],
+            'Artisan' => ['artisan', 'abi:build'],
+            'Artisan with spaces' => ['artisan', 'abi', 'build'],
+        ];
+    }
+
+    #[DataProvider('buildCommands')]
+    public function testBuildExportsBothPagesAndTheirAssets(string $entryPoint, string ...$arguments): void
     {
         $sample = dirname(__DIR__);
         $project = sys_get_temp_dir() . '/abi-build-' . bin2hex(random_bytes(8));
         self::assertTrue(mkdir($project, 0700));
 
         try {
-            foreach (['config', 'public', 'resources', 'vendor'] as $directory) {
+            foreach (['config', 'public', 'resources', 'routes', 'vendor'] as $directory) {
                 self::assertTrue(symlink($sample . '/' . $directory, $project . '/' . $directory));
             }
             self::assertTrue(mkdir($project . '/bootstrap'));
             self::assertTrue(copy($sample . '/bootstrap/app.php', $project . '/bootstrap/app.php'));
+            self::assertTrue(copy($sample . '/artisan', $project . '/artisan'));
             $config = require $sample . '/abi.config.php';
             $config['output_dir'] = 'dist';
             $config['base_path'] = '';
@@ -28,7 +40,7 @@ final class BuildTest extends TestCase
             ));
 
             $process = proc_open(
-                [PHP_BINARY, $sample . '/vendor/bin/abi', 'build'],
+                [PHP_BINARY, $entryPoint, ...$arguments],
                 [1 => ['pipe', 'w'], 2 => ['redirect', 1]],
                 $pipes,
                 $project,

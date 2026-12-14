@@ -33,6 +33,8 @@ vendor/bin/abi list
 vendor/bin/abi build
 ```
 
+Phalcon版の `php console` からもAbiを実行できます。ビルドは `php console abi:build`、開発サーバーは `php console abi:dev`、ヘルプは `php console abi:list` です。`php console abi dev` のようにスペースで区切る書き方も使えます。
+
 既定では `dist/` にトップとAboutのHTML、CSS・JS・画像が出力されます。静的ホストではディレクトリのインデックスとして `index.html` を配信する設定で、`dist/` の中身を公開できます。
 
 `vendor/bin/phpunit` で、２ページの静的ビルドとアセット参照を確認できます。

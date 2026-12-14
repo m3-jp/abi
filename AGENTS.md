@@ -14,7 +14,7 @@ AbiはPHPテンプレートから静的HTMLを生成し、CSS・JavaScriptの集
 作業ルートから対象のサンプルに移動して実行します。
 
 ```sh
-cd laravel  # Phalcon版は cd phalcon
+cd "<プロジェクトディレクトリ>"
 composer install
 vendor/bin/abi build
 vendor/bin/phpunit
