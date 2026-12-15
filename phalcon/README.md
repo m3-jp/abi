@@ -12,13 +12,7 @@ A two-page static site example for Abi using Phalcon 6 and Volt. Home and About 
 
 ## Install with Composer
 
-For a new or existing PHP project, install the Abi core package from [Packagist](https://packagist.org/packages/m3/abi). While only the development branch is available, use:
-
-```sh
-composer require m3/abi:dev-main
-```
-
-Once a stable release is published, use:
+For a new or existing PHP project, install the Abi core package from [Packagist](https://packagist.org/packages/m3/abi).
 
 ```sh
 composer require m3/abi

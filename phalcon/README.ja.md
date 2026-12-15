@@ -47,13 +47,7 @@ Phalcon版の `php console` からもAbiを実行できます。ビルドは `ph
 
 ## Composerでインストール
 
-新規または既存のPHPプロジェクトに、[Packagist](https://packagist.org/packages/m3/abi)からAbi本体を追加できます。開発ブランチのみ公開されている間は、次のコマンドを使います。
-
-```sh
-composer require m3/abi:dev-main
-```
-
-安定版が公開されたら、バージョン指定なしでインストールできます。
+新規または既存のPHPプロジェクトに、[Packagist](https://packagist.org/packages/m3/abi)からAbi本体を追加できます。
 
 ```sh
 composer require m3/abi
