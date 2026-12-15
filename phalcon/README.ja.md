@@ -39,6 +39,26 @@ Phalcon版の `php console` からもAbiを実行できます。ビルドは `ph
 
 `vendor/bin/phpunit` で、２ページの静的ビルドとアセット参照を確認できます。
 
+## 特長
+
+- **Node.js不要。** ビルドと開発サーバーはPHPとComposerだけで動きます。
+- **HTML・CSS・JavaScriptをテンプレートにまとめて書けます。** ReactやNext.jsでマークアップの近くにスタイルや動作を書く感覚で、VoltやBladeのテンプレートに属性なしの `<style>` と `<script>` を書けます。Abiは描画済みHTMLからそれらを取り出して集約し、静的ビルドでは既定で圧縮します。
+- **開発中のライブリロード。** 監視対象のテンプレートを保存すると、ブラウザのページ全体が自動で再読み込みされます。変更通知にはSSEまたはポーリングを使います。
+
+## Composerでインストール
+
+新規または既存のPHPプロジェクトに、[Packagist](https://packagist.org/packages/m3/abi)からAbi本体を追加できます。開発ブランチのみ公開されている間は、次のコマンドを使います。
+
+```sh
+composer require m3/abi:dev-main
+```
+
+安定版が公開されたら、バージョン指定なしでインストールできます。
+
+```sh
+composer require m3/abi
+```
+
 ## 設定
 
 `abi.config.php` はCLIと動的配信で共通です。

@@ -6,6 +6,26 @@ English | [日本語](README.ja.md)
 
 Abi renders PHP templates into static HTML, bundles and minifies CSS and JavaScript, and reloads the browser during development. It supports Phalcon 6 with Volt and Laravel 13 with Blade.
 
+## Features
+
+- **PHP and Composer only.** Abi's build and development workflow runs without Node.js or npm.
+- **Keep markup, CSS, and JavaScript together.** If you like keeping styles and behavior close to the markup in React or Next.js, you can do the same in Volt and Blade templates. Write plain `<style>` and `<script>` blocks without attributes. Abi extracts and bundles them from the rendered HTML and minifies them by default for static builds.
+- **Live reload.** In dev mode, Abi reloads the browser page when watched templates change. Change notifications use SSE or polling.
+
+## Install with Composer
+
+For a new or existing PHP project, install the Abi core package from [Packagist](https://packagist.org/packages/m3/abi). While only the development branch is available, use:
+
+```sh
+composer require m3/abi:dev-main
+```
+
+Once a stable release is published, use:
+
+```sh
+composer require m3/abi
+```
+
 ## Repositories
 
 | Repository | Directory in this checkout | Contents |

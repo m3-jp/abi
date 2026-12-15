@@ -18,6 +18,26 @@ php artisan abi:dev
 
 [トップ](http://127.0.0.1:8106/)と[About](http://127.0.0.1:8106/about/)を開きます。`resources/views/` のBladeを保存すると、既定では8107番ポートのSSE経由でブラウザが再読み込みします。サーバーと監視はCtrl+Cで停止できます。
 
+## 特長
+
+- **Node.js不要。** ビルドと開発サーバーはPHPとComposerだけで動きます。
+- **HTML・CSS・JavaScriptをテンプレートにまとめて書けます。** ReactやNext.jsでマークアップの近くにスタイルや動作を書く感覚で、VoltやBladeのテンプレートに属性なしの `<style>` と `<script>` を書けます。Abiは描画済みHTMLからそれらを取り出して集約し、静的ビルドでは既定で圧縮します。
+- **開発中のライブリロード。** 監視対象のテンプレートを保存すると、ブラウザのページ全体が自動で再読み込みされます。変更通知にはSSEまたはポーリングを使います。
+
+## Composerでインストール
+
+新規または既存のPHPプロジェクトに、[Packagist](https://packagist.org/packages/m3/abi)からAbi本体を追加できます。開発ブランチのみ公開されている間は、次のコマンドを使います。
+
+```sh
+composer require m3/abi:dev-main
+```
+
+安定版が公開されたら、バージョン指定なしでインストールできます。
+
+```sh
+composer require m3/abi
+```
+
 ## 静的ビルド
 
 LaravelのArtisan CLIでは `php artisan abi:build` でビルドできます。共通コマンドの `vendor/bin/abi build` も使えます。
