@@ -2,6 +2,7 @@
     "name": "m3/abi",
     "description": "Assemble. Bundle. Integrate. Static builds and live reload with Volt and Blade support.",
     "type": "library",
+    "license": "MIT",
     "require": {
         "php": ">=8.4 <9.0",
         "ext-dom": "*",
